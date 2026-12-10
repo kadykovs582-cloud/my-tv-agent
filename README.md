@@ -58,3 +58,14 @@ Provider credentials, messaging channels, models, skills, profiles, and gateway 
 Update the pinned release and digest in `Dockerfile` deliberately after reviewing the upstream [release notes](https://github.com/NousResearch/hermes-agent/releases) and validating the new image. Do not use `latest`. Because the template remains GitHub-backed, merging an upgrade to the default branch notifies existing template consumers.
 
 See the official [Hermes Docker documentation](https://hermes-agent.nousresearch.com/docs/user-guide/docker) for image behavior and configuration details.
+
+## Home setup: Android TV / Google TV assistant
+
+A Railway service cannot reach devices on your home network, so run this agent at home. `Dockerfile.tv` adds `adb`, and `tv-agent/` ships a persona (`SOUL.md`) and an `android-tv` skill.
+
+```sh
+cp .env.example .env   # set ADMIN_PASSWORD
+docker compose -f docker-compose.home.yml up -d --build
+```
+
+Open `http://localhost:8080`, add a model provider in the dashboard, then enable network debugging on the TV and ask the agent to connect to its IP.
