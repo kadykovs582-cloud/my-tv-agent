@@ -1,0 +1,20 @@
+# Home setup: the agent runs in your LAN and talks to the TV through ADB.
+services:
+  hermes-tv:
+    build:
+      context: .
+      dockerfile: Dockerfile.tv
+    image: hermes-agent-tv:local
+    command: ["gateway", "run"]
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:${PORT:-8080}"
+    environment:
+      PORT: ${PORT:-8080}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
+      HERMES_DASHBOARD_BASIC_AUTH_SECRET: ${HERMES_DASHBOARD_BASIC_AUTH_SECRET:-}
+    volumes:
+      - ./data:/data
+      - ./tv-agent/SOUL.md:/data/.hermes/SOUL.md:ro
+      - ./tv-agent/skills/android-tv:/data/.hermes/skills/android-tv:ro
